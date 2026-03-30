@@ -1,0 +1,314 @@
+// ── Swipe-Like Plugin Styles ────────────────────────────────────────────────
+
+.swipe-like-wrapper {
+  max-width: 420px;
+  margin: 1.5rem auto 2.5rem;
+  font-family: inherit;
+  user-select: none;
+}
+
+// ── Header ──────────────────────────────────────────────────────────────────
+
+.swipe-like-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.swipe-like-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary);
+}
+
+.swipe-like-stats {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-like { color: #e74c6f; }
+.stat-skip { color: var(--primary-medium); }
+
+// ── Loading ──────────────────────────────────────────────────────────────────
+
+.swipe-like-loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--primary-medium);
+}
+
+.swipe-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--primary-low);
+  border-top-color: var(--tertiary);
+  border-radius: 50%;
+  animation: swipe-spin 0.7s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes swipe-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Finished state ───────────────────────────────────────────────────────────
+
+.swipe-like-finished {
+  text-align: center;
+  padding: 2.5rem 1rem;
+
+  .finished-emoji {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+    color: var(--primary);
+  }
+
+  p {
+    color: var(--primary-medium);
+    margin-bottom: 1.5rem;
+  }
+}
+
+// ── Card Deck ────────────────────────────────────────────────────────────────
+
+.swipe-like-deck {
+  position: relative;
+  height: 320px;
+  margin-bottom: 1rem;
+}
+
+.swipe-card {
+  position: absolute;
+  inset: 0;
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+}
+
+// Background / next card – slightly smaller and behind
+.swipe-card--next {
+  transform: scale(0.96) translateY(8px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: none;
+}
+
+// Active / draggable card on top
+.swipe-card--active {
+  z-index: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &.is-dragging {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  &.is-liking {
+    box-shadow: 0 8px 32px rgba(231, 76, 111, 0.35);
+  }
+
+  &.is-skipping {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// ── Swipe Badges ─────────────────────────────────────────────────────────────
+
+.swipe-badge {
+  position: absolute;
+  top: 1.2rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+.swipe-badge--like {
+  left: 1.2rem;
+  color: #e74c6f;
+  border: 2px solid #e74c6f;
+  transform: rotate(-12deg);
+}
+
+.swipe-badge--skip {
+  right: 1.2rem;
+  color: var(--primary-medium);
+  border: 2px solid var(--primary-medium);
+  transform: rotate(12deg);
+}
+
+// ── Card Content ─────────────────────────────────────────────────────────────
+
+.card-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+  margin-bottom: 0.1rem;
+}
+
+.card-category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--primary);
+  margin: 0;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}
+
+.card-excerpt {
+  font-size: 0.88rem;
+  color: var(--primary-high);
+  line-height: 1.5;
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  margin: 0;
+}
+
+.card-footer {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--primary-low);
+}
+
+// ── Progress ─────────────────────────────────────────────────────────────────
+
+.swipe-progress-bar {
+  height: 4px;
+  background: var(--primary-low);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.swipe-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tertiary), #e74c6f);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.swipe-counter {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+  margin: 0 0 1rem;
+}
+
+// ── Action Buttons ────────────────────────────────────────────────────────────
+
+.swipe-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.swipe-btn {
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    transform: scale(1.12);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.swipe-btn--skip {
+  width: 52px;
+  height: 52px;
+  background: var(--secondary);
+  color: var(--primary-medium);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.swipe-btn--open {
+  width: 42px;
+  height: 42px;
+  background: var(--primary-low);
+  color: var(--primary-medium);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 1rem;
+}
+
+.swipe-btn--like {
+  width: 52px;
+  height: 52px;
+  background: #e74c6f;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(231, 76, 111, 0.4);
+}
+
+// ── Login notice ─────────────────────────────────────────────────────────────
+
+.swipe-login-notice {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--primary-medium);
+  margin-top: 0.75rem;
+
+  a { color: var(--tertiary); }
+}
+
+// ── Dark mode adjustments ─────────────────────────────────────────────────────
+
+.night-mode,
+[data-color-scheme="dark"] {
+  .swipe-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .swipe-btn--skip {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+}

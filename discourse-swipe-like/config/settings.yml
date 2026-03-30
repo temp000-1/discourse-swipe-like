@@ -1,0 +1,12 @@
+plugins:
+  swipe_like_enabled:
+    default: true
+    client: true
+    type: bool
+
+  swipe_like_topics_count:
+    default: 10
+    client: true
+    type: integer
+    min: 3
+    max: 30
